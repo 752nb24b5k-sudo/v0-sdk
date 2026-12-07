@@ -8,6 +8,7 @@ import { PreviewProxyProvider } from '@/components/preview/preview-proxy-provide
 import { getPreviewProxyOrigin } from '@/lib/preview-proxy'
 import { getSidebarChats } from '@/lib/sidebar-chats'
 import { getV0ApiKeyStatus } from '@/lib/v0-client'
+import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
 export const dynamic = 'force-dynamic'
@@ -44,6 +45,7 @@ export default async function RootLayout({
             </TooltipProvider>
           </PreviewProxyProvider>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   )
