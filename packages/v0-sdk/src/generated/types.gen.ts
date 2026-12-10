@@ -875,7 +875,7 @@ export type Message = {
      */
     finishReason: 'stop' | 'length' | 'content-filter' | 'tool-calls' | 'error' | 'other' | null;
     /**
-     * Whether `GET /chats/{chatId}/files` reflects this assistant message. `pending` while the agent is generating or its changes are still being saved, which can continue for a few seconds after `finishReason` is set; `ready` once they are saved; `failed` if saving them failed, in which case the files are those of the previous version. Null on user messages.
+     * Whether `GET /chats/{chatId}/files` reflects this assistant message. `pending` while the agent is generating or its changes are still being saved, which can continue for a few seconds after `finishReason` is set; `ready` once they are saved; `failed` if saving them failed or the reply was interrupted without evidence that its changes were saved. Available files may still reflect the previous version. Null on user messages.
      */
     filesStatus: 'pending' | 'ready' | 'failed' | null;
     /**
@@ -1520,7 +1520,7 @@ export type MessageListResponse = {
          */
         finishReason: 'stop' | 'length' | 'content-filter' | 'tool-calls' | 'error' | 'other' | null;
         /**
-         * Whether `GET /chats/{chatId}/files` reflects this assistant message. `pending` while the agent is generating or its changes are still being saved, which can continue for a few seconds after `finishReason` is set; `ready` once they are saved; `failed` if saving them failed, in which case the files are those of the previous version. Null on user messages.
+         * Whether `GET /chats/{chatId}/files` reflects this assistant message. `pending` while the agent is generating or its changes are still being saved, which can continue for a few seconds after `finishReason` is set; `ready` once they are saved; `failed` if saving them failed or the reply was interrupted without evidence that its changes were saved. Available files may still reflect the previous version. Null on user messages.
          */
         filesStatus: 'pending' | 'ready' | 'failed' | null;
         /**
@@ -2179,7 +2179,7 @@ export type MessageStreamEvent = {
      */
     finishReason: 'stop' | 'length' | 'content-filter' | 'tool-calls' | 'error' | 'other' | null;
     /**
-     * Whether `GET /chats/{chatId}/files` reflects this assistant message. `pending` while the agent is generating or its changes are still being saved, which can continue for a few seconds after `finishReason` is set; `ready` once they are saved; `failed` if saving them failed, in which case the files are those of the previous version. Null on user messages.
+     * Whether `GET /chats/{chatId}/files` reflects this assistant message. `pending` while the agent is generating or its changes are still being saved, which can continue for a few seconds after `finishReason` is set; `ready` once they are saved; `failed` if saving them failed or the reply was interrupted without evidence that its changes were saved. Available files may still reflect the previous version. Null on user messages.
      */
     filesStatus: 'pending' | 'ready' | 'failed' | null;
     /**
@@ -3308,6 +3308,23 @@ export type ChatsCreateData = {
             skillName: string;
         }>;
         /**
+         * Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment.
+         */
+        interaction?: {
+            /**
+             * Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.
+             */
+            planMode?: boolean;
+            /**
+             * Let the agent pause to ask you clarifying questions. Defaults to `true`.
+             */
+            questions?: boolean;
+            /**
+             * Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.
+             */
+            integrations?: boolean;
+        };
+        /**
          * Visibility setting for the new chat.
          */
         privacy?: 'public' | 'private' | 'team' | 'team-edit' | 'unlisted';
@@ -3357,6 +3374,10 @@ export type ChatsCreateErrors = {
      * Response for status 404
      */
     404: Error;
+    /**
+     * Response for status 409
+     */
+    409: Error;
     /**
      * Response for status 422
      */
@@ -3431,6 +3452,10 @@ export type ChatsCreateFromFilesErrors = {
      */
     404: Error;
     /**
+     * Response for status 409
+     */
+    409: Error;
+    /**
      * Response for status 422
      */
     422: Error;
@@ -3490,6 +3515,10 @@ export type ChatsCreateFromZipErrors = {
      * Response for status 404
      */
     404: Error;
+    /**
+     * Response for status 409
+     */
+    409: Error;
     /**
      * Response for status 422
      */
@@ -3560,6 +3589,10 @@ export type ChatsCreateFromRepoErrors = {
      */
     404: Error;
     /**
+     * Response for status 409
+     */
+    409: Error;
+    /**
      * Response for status 422
      */
     422: Error;
@@ -3619,6 +3652,10 @@ export type ChatsCreateFromTemplateErrors = {
      * Response for status 404
      */
     404: Error;
+    /**
+     * Response for status 409
+     */
+    409: Error;
     /**
      * Response for status 422
      */
@@ -3745,6 +3782,23 @@ export type ChatsCreateFromVercelProjectWithMessageAsyncData = {
              */
             imageGenerations: boolean;
         };
+        /**
+         * Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment.
+         */
+        interaction?: {
+            /**
+             * Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.
+             */
+            planMode?: boolean;
+            /**
+             * Let the agent pause to ask you clarifying questions. Defaults to `true`.
+             */
+            questions?: boolean;
+            /**
+             * Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.
+             */
+            integrations?: boolean;
+        };
     };
     path?: never;
     query?: never;
@@ -3764,6 +3818,10 @@ export type ChatsCreateFromVercelProjectWithMessageAsyncErrors = {
      * Response for status 404
      */
     404: Error;
+    /**
+     * Response for status 409
+     */
+    409: Error;
     /**
      * Response for status 422
      */
@@ -3865,6 +3923,23 @@ export type ChatsCreateStreamData = {
              */
             skillName: string;
         }>;
+        /**
+         * Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment.
+         */
+        interaction?: {
+            /**
+             * Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.
+             */
+            planMode?: boolean;
+            /**
+             * Let the agent pause to ask you clarifying questions. Defaults to `true`.
+             */
+            questions?: boolean;
+            /**
+             * Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.
+             */
+            integrations?: boolean;
+        };
         /**
          * Visibility setting for the new chat.
          */
@@ -4021,6 +4096,23 @@ export type ChatsCreateAsyncData = {
             skillName: string;
         }>;
         /**
+         * Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment.
+         */
+        interaction?: {
+            /**
+             * Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.
+             */
+            planMode?: boolean;
+            /**
+             * Let the agent pause to ask you clarifying questions. Defaults to `true`.
+             */
+            questions?: boolean;
+            /**
+             * Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.
+             */
+            integrations?: boolean;
+        };
+        /**
          * Visibility setting for the new chat.
          */
         privacy?: 'public' | 'private' | 'team' | 'team-edit' | 'unlisted';
@@ -4070,6 +4162,10 @@ export type ChatsCreateAsyncErrors = {
      * Response for status 404
      */
     404: Error;
+    /**
+     * Response for status 409
+     */
+    409: Error;
     /**
      * Response for status 422
      */
@@ -4369,6 +4465,23 @@ export type MessagesSendData = {
              */
             skillName: string;
         }>;
+        /**
+         * Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment.
+         */
+        interaction?: {
+            /**
+             * Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.
+             */
+            planMode?: boolean;
+            /**
+             * Let the agent pause to ask you clarifying questions. Defaults to `true`.
+             */
+            questions?: boolean;
+            /**
+             * Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.
+             */
+            integrations?: boolean;
+        };
     };
     path: {
         /**
@@ -4393,6 +4506,10 @@ export type MessagesSendErrors = {
      * Response for status 404
      */
     404: Error;
+    /**
+     * Response for status 409
+     */
+    409: Error;
     /**
      * Response for status 422
      */
@@ -4687,6 +4804,23 @@ export type MessagesSendStreamData = {
              */
             skillName: string;
         }>;
+        /**
+         * Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment.
+         */
+        interaction?: {
+            /**
+             * Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.
+             */
+            planMode?: boolean;
+            /**
+             * Let the agent pause to ask you clarifying questions. Defaults to `true`.
+             */
+            questions?: boolean;
+            /**
+             * Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.
+             */
+            integrations?: boolean;
+        };
     };
     path: {
         /**
@@ -4959,6 +5093,23 @@ export type MessagesSendAsyncData = {
              */
             skillName: string;
         }>;
+        /**
+         * Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment.
+         */
+        interaction?: {
+            /**
+             * Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.
+             */
+            planMode?: boolean;
+            /**
+             * Let the agent pause to ask you clarifying questions. Defaults to `true`.
+             */
+            questions?: boolean;
+            /**
+             * Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.
+             */
+            integrations?: boolean;
+        };
     };
     path: {
         /**
@@ -4983,6 +5134,10 @@ export type MessagesSendAsyncErrors = {
      * Response for status 404
      */
     404: Error;
+    /**
+     * Response for status 409
+     */
+    409: Error;
     /**
      * Response for status 422
      */
@@ -5024,7 +5179,7 @@ export type MessagesResolveData = {
             /**
              * Names of MCP presets that were connected (e.g. "Linear", "Sentry"). Pass an empty array to skip.
              */
-            connectedMcpPresetNames?: Array<'Linear' | 'Notion' | 'Context7' | 'Sentry' | 'Zapier' | 'Glean' | 'Hex' | 'Sanity' | 'Granola' | 'PostHog' | 'Contentful' | 'Mobbin' | 'Slack' | 'Nitrosend' | 'Datadog'>;
+            connectedMcpPresetNames?: Array<'Linear' | 'Notion' | 'Context7' | 'Sentry' | 'Zapier' | 'Glean' | 'Hex' | 'Sanity' | 'Granola' | 'PostHog' | 'Contentful' | 'Mobbin' | 'Slack' | 'Nitrosend' | 'Datadog' | 'Amplitude'>;
             /**
              * Names of scripts that were applied.
              */
@@ -5189,7 +5344,7 @@ export type MessagesResolveStreamData = {
             /**
              * Names of MCP presets that were connected (e.g. "Linear", "Sentry"). Pass an empty array to skip.
              */
-            connectedMcpPresetNames?: Array<'Linear' | 'Notion' | 'Context7' | 'Sentry' | 'Zapier' | 'Glean' | 'Hex' | 'Sanity' | 'Granola' | 'PostHog' | 'Contentful' | 'Mobbin' | 'Slack' | 'Nitrosend' | 'Datadog'>;
+            connectedMcpPresetNames?: Array<'Linear' | 'Notion' | 'Context7' | 'Sentry' | 'Zapier' | 'Glean' | 'Hex' | 'Sanity' | 'Granola' | 'PostHog' | 'Contentful' | 'Mobbin' | 'Slack' | 'Nitrosend' | 'Datadog' | 'Amplitude'>;
             /**
              * Names of scripts that were applied.
              */
@@ -5354,7 +5509,7 @@ export type MessagesResolveAsyncData = {
             /**
              * Names of MCP presets that were connected (e.g. "Linear", "Sentry"). Pass an empty array to skip.
              */
-            connectedMcpPresetNames?: Array<'Linear' | 'Notion' | 'Context7' | 'Sentry' | 'Zapier' | 'Glean' | 'Hex' | 'Sanity' | 'Granola' | 'PostHog' | 'Contentful' | 'Mobbin' | 'Slack' | 'Nitrosend' | 'Datadog'>;
+            connectedMcpPresetNames?: Array<'Linear' | 'Notion' | 'Context7' | 'Sentry' | 'Zapier' | 'Glean' | 'Hex' | 'Sanity' | 'Granola' | 'PostHog' | 'Contentful' | 'Mobbin' | 'Slack' | 'Nitrosend' | 'Datadog' | 'Amplitude'>;
             /**
              * Names of scripts that were applied.
              */
@@ -6094,6 +6249,10 @@ export type ChatsGetPreviewErrors = {
      */
     404: Error;
     /**
+     * Response for status 409
+     */
+    409: Error;
+    /**
      * Response for status 422
      */
     422: Error;
@@ -6805,7 +6964,7 @@ export type ChatsUpdateFilesResponses = {
              */
             finishReason: 'stop' | 'length' | 'content-filter' | 'tool-calls' | 'error' | 'other' | null;
             /**
-             * Whether `GET /chats/{chatId}/files` reflects this assistant message. `pending` while the agent is generating or its changes are still being saved, which can continue for a few seconds after `finishReason` is set; `ready` once they are saved; `failed` if saving them failed, in which case the files are those of the previous version. Null on user messages.
+             * Whether `GET /chats/{chatId}/files` reflects this assistant message. `pending` while the agent is generating or its changes are still being saved, which can continue for a few seconds after `finishReason` is set; `ready` once they are saved; `failed` if saving them failed or the reply was interrupted without evidence that its changes were saved. Available files may still reflect the previous version. Null on user messages.
              */
             filesStatus: 'pending' | 'ready' | 'failed' | null;
             /**
@@ -7667,7 +7826,7 @@ export type ChatsRestoreMessageResponses = {
              */
             finishReason: 'stop' | 'length' | 'content-filter' | 'tool-calls' | 'error' | 'other' | null;
             /**
-             * Whether `GET /chats/{chatId}/files` reflects this assistant message. `pending` while the agent is generating or its changes are still being saved, which can continue for a few seconds after `finishReason` is set; `ready` once they are saved; `failed` if saving them failed, in which case the files are those of the previous version. Null on user messages.
+             * Whether `GET /chats/{chatId}/files` reflects this assistant message. `pending` while the agent is generating or its changes are still being saved, which can continue for a few seconds after `finishReason` is set; `ready` once they are saved; `failed` if saving them failed or the reply was interrupted without evidence that its changes were saved. Available files may still reflect the previous version. Null on user messages.
              */
             filesStatus: 'pending' | 'ready' | 'failed' | null;
             /**
@@ -7804,6 +7963,10 @@ export type ChatsDuplicateErrors = {
      * Response for status 404
      */
     404: Error;
+    /**
+     * Response for status 409
+     */
+    409: Error;
     /**
      * Response for status 422
      */
@@ -8252,6 +8415,10 @@ export type DesignSystemsImportErrors = {
      * Response for status 404
      */
     404: Error;
+    /**
+     * Response for status 409
+     */
+    409: Error;
     /**
      * Response for status 422
      */

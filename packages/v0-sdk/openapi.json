@@ -1765,7 +1765,7 @@
                 "type": "null"
               }
             ],
-            "description": "Whether `GET /chats/{chatId}/files` reflects this assistant message. `pending` while the agent is generating or its changes are still being saved, which can continue for a few seconds after `finishReason` is set; `ready` once they are saved; `failed` if saving them failed, in which case the files are those of the previous version. Null on user messages."
+            "description": "Whether `GET /chats/{chatId}/files` reflects this assistant message. `pending` while the agent is generating or its changes are still being saved, which can continue for a few seconds after `finishReason` is set; `ready` once they are saved; `failed` if saving them failed or the reply was interrupted without evidence that its changes were saved. Available files may still reflect the previous version. Null on user messages."
           },
           "restorable": {
             "type": "boolean",
@@ -3129,7 +3129,7 @@
                       "type": "null"
                     }
                   ],
-                  "description": "Whether `GET /chats/{chatId}/files` reflects this assistant message. `pending` while the agent is generating or its changes are still being saved, which can continue for a few seconds after `finishReason` is set; `ready` once they are saved; `failed` if saving them failed, in which case the files are those of the previous version. Null on user messages."
+                  "description": "Whether `GET /chats/{chatId}/files` reflects this assistant message. `pending` while the agent is generating or its changes are still being saved, which can continue for a few seconds after `finishReason` is set; `ready` once they are saved; `failed` if saving them failed or the reply was interrupted without evidence that its changes were saved. Available files may still reflect the previous version. Null on user messages."
                 },
                 "restorable": {
                   "type": "boolean",
@@ -4525,7 +4525,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Whether `GET /chats/{chatId}/files` reflects this assistant message. `pending` while the agent is generating or its changes are still being saved, which can continue for a few seconds after `finishReason` is set; `ready` once they are saved; `failed` if saving them failed, in which case the files are those of the previous version. Null on user messages."
+                "description": "Whether `GET /chats/{chatId}/files` reflects this assistant message. `pending` while the agent is generating or its changes are still being saved, which can continue for a few seconds after `finishReason` is set; `ready` once they are saved; `failed` if saving them failed or the reply was interrupted without evidence that its changes were saved. Available files may still reflect the previous version. Null on user messages."
               },
               "restorable": {
                 "type": "boolean",
@@ -6506,6 +6506,25 @@
                       "description": "A skill to force-attach to the chat. Skills provide domain-specific knowledge to the AI. Use `remote` for skills.sh skills, `memory` for user/team memory skills (including design-system skills), and `project` for skills defined in the chat repo."
                     }
                   },
+                  "interaction": {
+                    "type": "object",
+                    "properties": {
+                      "planMode": {
+                        "description": "Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "questions": {
+                        "description": "Let the agent pause to ask you clarifying questions. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "integrations": {
+                        "description": "Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.",
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment."
+                  },
                   "privacy": {
                     "description": "Visibility setting for the new chat.",
                     "type": "string",
@@ -6739,6 +6758,25 @@
                       ],
                       "description": "A skill to force-attach to the chat. Skills provide domain-specific knowledge to the AI. Use `remote` for skills.sh skills, `memory` for user/team memory skills (including design-system skills), and `project` for skills defined in the chat repo."
                     }
+                  },
+                  "interaction": {
+                    "type": "object",
+                    "properties": {
+                      "planMode": {
+                        "description": "Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "questions": {
+                        "description": "Let the agent pause to ask you clarifying questions. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "integrations": {
+                        "description": "Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.",
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment."
                   },
                   "privacy": {
                     "description": "Visibility setting for the new chat.",
@@ -6974,6 +7012,25 @@
                       "description": "A skill to force-attach to the chat. Skills provide domain-specific knowledge to the AI. Use `remote` for skills.sh skills, `memory` for user/team memory skills (including design-system skills), and `project` for skills defined in the chat repo."
                     }
                   },
+                  "interaction": {
+                    "type": "object",
+                    "properties": {
+                      "planMode": {
+                        "description": "Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "questions": {
+                        "description": "Let the agent pause to ask you clarifying questions. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "integrations": {
+                        "description": "Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.",
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment."
+                  },
                   "privacy": {
                     "description": "Visibility setting for the new chat.",
                     "type": "string",
@@ -7063,6 +7120,16 @@
           },
           "404": {
             "description": "Response for status 404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Response for status 409",
             "content": {
               "application/json": {
                 "schema": {
@@ -7591,6 +7658,16 @@
               }
             }
           },
+          "409": {
+            "description": "Response for status 409",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "422": {
             "description": "Response for status 422",
             "content": {
@@ -7795,6 +7872,16 @@
           },
           "404": {
             "description": "Response for status 404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Response for status 409",
             "content": {
               "application/json": {
                 "schema": {
@@ -8060,6 +8147,16 @@
               }
             }
           },
+          "409": {
+            "description": "Response for status 409",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "422": {
             "description": "Response for status 422",
             "content": {
@@ -8264,6 +8361,16 @@
           },
           "404": {
             "description": "Response for status 404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Response for status 409",
             "content": {
               "application/json": {
                 "schema": {
@@ -8629,6 +8736,25 @@
                       "imageGenerations"
                     ],
                     "additionalProperties": false
+                  },
+                  "interaction": {
+                    "type": "object",
+                    "properties": {
+                      "planMode": {
+                        "description": "Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "questions": {
+                        "description": "Let the agent pause to ask you clarifying questions. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "integrations": {
+                        "description": "Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.",
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment."
                   }
                 },
                 "required": [
@@ -8725,6 +8851,25 @@
                       "imageGenerations"
                     ],
                     "additionalProperties": false
+                  },
+                  "interaction": {
+                    "type": "object",
+                    "properties": {
+                      "planMode": {
+                        "description": "Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "questions": {
+                        "description": "Let the agent pause to ask you clarifying questions. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "integrations": {
+                        "description": "Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.",
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment."
                   }
                 },
                 "required": [
@@ -8821,6 +8966,25 @@
                       "imageGenerations"
                     ],
                     "additionalProperties": false
+                  },
+                  "interaction": {
+                    "type": "object",
+                    "properties": {
+                      "planMode": {
+                        "description": "Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "questions": {
+                        "description": "Let the agent pause to ask you clarifying questions. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "integrations": {
+                        "description": "Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.",
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment."
                   }
                 },
                 "required": [
@@ -8865,6 +9029,16 @@
           },
           "404": {
             "description": "Response for status 404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Response for status 409",
             "content": {
               "application/json": {
                 "schema": {
@@ -9087,6 +9261,25 @@
                       "description": "A skill to force-attach to the chat. Skills provide domain-specific knowledge to the AI. Use `remote` for skills.sh skills, `memory` for user/team memory skills (including design-system skills), and `project` for skills defined in the chat repo."
                     }
                   },
+                  "interaction": {
+                    "type": "object",
+                    "properties": {
+                      "planMode": {
+                        "description": "Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "questions": {
+                        "description": "Let the agent pause to ask you clarifying questions. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "integrations": {
+                        "description": "Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.",
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment."
+                  },
                   "privacy": {
                     "description": "Visibility setting for the new chat.",
                     "type": "string",
@@ -9321,6 +9514,25 @@
                       "description": "A skill to force-attach to the chat. Skills provide domain-specific knowledge to the AI. Use `remote` for skills.sh skills, `memory` for user/team memory skills (including design-system skills), and `project` for skills defined in the chat repo."
                     }
                   },
+                  "interaction": {
+                    "type": "object",
+                    "properties": {
+                      "planMode": {
+                        "description": "Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "questions": {
+                        "description": "Let the agent pause to ask you clarifying questions. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "integrations": {
+                        "description": "Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.",
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment."
+                  },
                   "privacy": {
                     "description": "Visibility setting for the new chat.",
                     "type": "string",
@@ -9554,6 +9766,25 @@
                       ],
                       "description": "A skill to force-attach to the chat. Skills provide domain-specific knowledge to the AI. Use `remote` for skills.sh skills, `memory` for user/team memory skills (including design-system skills), and `project` for skills defined in the chat repo."
                     }
+                  },
+                  "interaction": {
+                    "type": "object",
+                    "properties": {
+                      "planMode": {
+                        "description": "Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "questions": {
+                        "description": "Let the agent pause to ask you clarifying questions. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "integrations": {
+                        "description": "Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.",
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment."
                   },
                   "privacy": {
                     "description": "Visibility setting for the new chat.",
@@ -9876,6 +10107,25 @@
                       "description": "A skill to force-attach to the chat. Skills provide domain-specific knowledge to the AI. Use `remote` for skills.sh skills, `memory` for user/team memory skills (including design-system skills), and `project` for skills defined in the chat repo."
                     }
                   },
+                  "interaction": {
+                    "type": "object",
+                    "properties": {
+                      "planMode": {
+                        "description": "Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "questions": {
+                        "description": "Let the agent pause to ask you clarifying questions. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "integrations": {
+                        "description": "Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.",
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment."
+                  },
                   "privacy": {
                     "description": "Visibility setting for the new chat.",
                     "type": "string",
@@ -10109,6 +10359,25 @@
                       ],
                       "description": "A skill to force-attach to the chat. Skills provide domain-specific knowledge to the AI. Use `remote` for skills.sh skills, `memory` for user/team memory skills (including design-system skills), and `project` for skills defined in the chat repo."
                     }
+                  },
+                  "interaction": {
+                    "type": "object",
+                    "properties": {
+                      "planMode": {
+                        "description": "Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "questions": {
+                        "description": "Let the agent pause to ask you clarifying questions. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "integrations": {
+                        "description": "Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.",
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment."
                   },
                   "privacy": {
                     "description": "Visibility setting for the new chat.",
@@ -10344,6 +10613,25 @@
                       "description": "A skill to force-attach to the chat. Skills provide domain-specific knowledge to the AI. Use `remote` for skills.sh skills, `memory` for user/team memory skills (including design-system skills), and `project` for skills defined in the chat repo."
                     }
                   },
+                  "interaction": {
+                    "type": "object",
+                    "properties": {
+                      "planMode": {
+                        "description": "Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "questions": {
+                        "description": "Let the agent pause to ask you clarifying questions. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "integrations": {
+                        "description": "Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.",
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment."
+                  },
                   "privacy": {
                     "description": "Visibility setting for the new chat.",
                     "type": "string",
@@ -10433,6 +10721,16 @@
           },
           "404": {
             "description": "Response for status 404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Response for status 409",
             "content": {
               "application/json": {
                 "schema": {
@@ -11043,6 +11341,25 @@
                       ],
                       "description": "A skill to force-attach to the chat. Skills provide domain-specific knowledge to the AI. Use `remote` for skills.sh skills, `memory` for user/team memory skills (including design-system skills), and `project` for skills defined in the chat repo."
                     }
+                  },
+                  "interaction": {
+                    "type": "object",
+                    "properties": {
+                      "planMode": {
+                        "description": "Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "questions": {
+                        "description": "Let the agent pause to ask you clarifying questions. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "integrations": {
+                        "description": "Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.",
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment."
                   }
                 },
                 "additionalProperties": false
@@ -11501,6 +11818,25 @@
                       ],
                       "description": "A skill to force-attach to the chat. Skills provide domain-specific knowledge to the AI. Use `remote` for skills.sh skills, `memory` for user/team memory skills (including design-system skills), and `project` for skills defined in the chat repo."
                     }
+                  },
+                  "interaction": {
+                    "type": "object",
+                    "properties": {
+                      "planMode": {
+                        "description": "Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "questions": {
+                        "description": "Let the agent pause to ask you clarifying questions. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "integrations": {
+                        "description": "Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.",
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment."
                   }
                 },
                 "additionalProperties": false
@@ -11959,6 +12295,25 @@
                       ],
                       "description": "A skill to force-attach to the chat. Skills provide domain-specific knowledge to the AI. Use `remote` for skills.sh skills, `memory` for user/team memory skills (including design-system skills), and `project` for skills defined in the chat repo."
                     }
+                  },
+                  "interaction": {
+                    "type": "object",
+                    "properties": {
+                      "planMode": {
+                        "description": "Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "questions": {
+                        "description": "Let the agent pause to ask you clarifying questions. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "integrations": {
+                        "description": "Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.",
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment."
                   }
                 },
                 "additionalProperties": false
@@ -11999,6 +12354,16 @@
           },
           "404": {
             "description": "Response for status 404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Response for status 409",
             "content": {
               "application/json": {
                 "schema": {
@@ -12600,6 +12965,25 @@
                       ],
                       "description": "A skill to force-attach to the chat. Skills provide domain-specific knowledge to the AI. Use `remote` for skills.sh skills, `memory` for user/team memory skills (including design-system skills), and `project` for skills defined in the chat repo."
                     }
+                  },
+                  "interaction": {
+                    "type": "object",
+                    "properties": {
+                      "planMode": {
+                        "description": "Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "questions": {
+                        "description": "Let the agent pause to ask you clarifying questions. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "integrations": {
+                        "description": "Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.",
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment."
                   }
                 },
                 "additionalProperties": false
@@ -13058,6 +13442,25 @@
                       ],
                       "description": "A skill to force-attach to the chat. Skills provide domain-specific knowledge to the AI. Use `remote` for skills.sh skills, `memory` for user/team memory skills (including design-system skills), and `project` for skills defined in the chat repo."
                     }
+                  },
+                  "interaction": {
+                    "type": "object",
+                    "properties": {
+                      "planMode": {
+                        "description": "Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "questions": {
+                        "description": "Let the agent pause to ask you clarifying questions. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "integrations": {
+                        "description": "Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.",
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment."
                   }
                 },
                 "additionalProperties": false
@@ -13516,6 +13919,25 @@
                       ],
                       "description": "A skill to force-attach to the chat. Skills provide domain-specific knowledge to the AI. Use `remote` for skills.sh skills, `memory` for user/team memory skills (including design-system skills), and `project` for skills defined in the chat repo."
                     }
+                  },
+                  "interaction": {
+                    "type": "object",
+                    "properties": {
+                      "planMode": {
+                        "description": "Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "questions": {
+                        "description": "Let the agent pause to ask you clarifying questions. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "integrations": {
+                        "description": "Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.",
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment."
                   }
                 },
                 "additionalProperties": false
@@ -14073,6 +14495,25 @@
                       ],
                       "description": "A skill to force-attach to the chat. Skills provide domain-specific knowledge to the AI. Use `remote` for skills.sh skills, `memory` for user/team memory skills (including design-system skills), and `project` for skills defined in the chat repo."
                     }
+                  },
+                  "interaction": {
+                    "type": "object",
+                    "properties": {
+                      "planMode": {
+                        "description": "Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "questions": {
+                        "description": "Let the agent pause to ask you clarifying questions. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "integrations": {
+                        "description": "Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.",
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment."
                   }
                 },
                 "additionalProperties": false
@@ -14531,6 +14972,25 @@
                       ],
                       "description": "A skill to force-attach to the chat. Skills provide domain-specific knowledge to the AI. Use `remote` for skills.sh skills, `memory` for user/team memory skills (including design-system skills), and `project` for skills defined in the chat repo."
                     }
+                  },
+                  "interaction": {
+                    "type": "object",
+                    "properties": {
+                      "planMode": {
+                        "description": "Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "questions": {
+                        "description": "Let the agent pause to ask you clarifying questions. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "integrations": {
+                        "description": "Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.",
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment."
                   }
                 },
                 "additionalProperties": false
@@ -14989,6 +15449,25 @@
                       ],
                       "description": "A skill to force-attach to the chat. Skills provide domain-specific knowledge to the AI. Use `remote` for skills.sh skills, `memory` for user/team memory skills (including design-system skills), and `project` for skills defined in the chat repo."
                     }
+                  },
+                  "interaction": {
+                    "type": "object",
+                    "properties": {
+                      "planMode": {
+                        "description": "Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "questions": {
+                        "description": "Let the agent pause to ask you clarifying questions. Defaults to `true`.",
+                        "type": "boolean"
+                      },
+                      "integrations": {
+                        "description": "Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.",
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment."
                   }
                 },
                 "additionalProperties": false
@@ -15029,6 +15508,16 @@
           },
           "404": {
             "description": "Response for status 404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Response for status 409",
             "content": {
               "application/json": {
                 "schema": {
@@ -15141,7 +15630,8 @@
                                 "Mobbin",
                                 "Slack",
                                 "Nitrosend",
-                                "Datadog"
+                                "Datadog",
+                                "Amplitude"
                               ]
                             }
                           },
@@ -15485,7 +15975,8 @@
                                 "Mobbin",
                                 "Slack",
                                 "Nitrosend",
-                                "Datadog"
+                                "Datadog",
+                                "Amplitude"
                               ]
                             }
                           },
@@ -15829,7 +16320,8 @@
                                 "Mobbin",
                                 "Slack",
                                 "Nitrosend",
-                                "Datadog"
+                                "Datadog",
+                                "Amplitude"
                               ]
                             }
                           },
@@ -16272,7 +16764,8 @@
                                 "Mobbin",
                                 "Slack",
                                 "Nitrosend",
-                                "Datadog"
+                                "Datadog",
+                                "Amplitude"
                               ]
                             }
                           },
@@ -16616,7 +17109,8 @@
                                 "Mobbin",
                                 "Slack",
                                 "Nitrosend",
-                                "Datadog"
+                                "Datadog",
+                                "Amplitude"
                               ]
                             }
                           },
@@ -16960,7 +17454,8 @@
                                 "Mobbin",
                                 "Slack",
                                 "Nitrosend",
-                                "Datadog"
+                                "Datadog",
+                                "Amplitude"
                               ]
                             }
                           },
@@ -17403,7 +17898,8 @@
                                 "Mobbin",
                                 "Slack",
                                 "Nitrosend",
-                                "Datadog"
+                                "Datadog",
+                                "Amplitude"
                               ]
                             }
                           },
@@ -17747,7 +18243,8 @@
                                 "Mobbin",
                                 "Slack",
                                 "Nitrosend",
-                                "Datadog"
+                                "Datadog",
+                                "Amplitude"
                               ]
                             }
                           },
@@ -18091,7 +18588,8 @@
                                 "Mobbin",
                                 "Slack",
                                 "Nitrosend",
-                                "Datadog"
+                                "Datadog",
+                                "Amplitude"
                               ]
                             }
                           },
@@ -19912,6 +20410,16 @@
               }
             }
           },
+          "409": {
+            "description": "Response for status 409",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "422": {
             "description": "Response for status 422",
             "content": {
@@ -19941,7 +20449,7 @@
           "Chats"
         ],
         "summary": "Get Chat Files",
-        "description": "Returns the source files for a chat.",
+        "description": "Returns the source files for a chat. After sending a message, wait until the assistant message's `filesStatus` is `ready`; until then the files may still reflect the previous version. A chat with no files returns an empty list.",
         "operationId": "chats.getFiles",
         "parameters": [
           {
@@ -21420,7 +21928,7 @@
                                 "type": "null"
                               }
                             ],
-                            "description": "Whether `GET /chats/{chatId}/files` reflects this assistant message. `pending` while the agent is generating or its changes are still being saved, which can continue for a few seconds after `finishReason` is set; `ready` once they are saved; `failed` if saving them failed, in which case the files are those of the previous version. Null on user messages."
+                            "description": "Whether `GET /chats/{chatId}/files` reflects this assistant message. `pending` while the agent is generating or its changes are still being saved, which can continue for a few seconds after `finishReason` is set; `ready` once they are saved; `failed` if saving them failed or the reply was interrupted without evidence that its changes were saved. Available files may still reflect the previous version. Null on user messages."
                           },
                           "restorable": {
                             "type": "boolean",
@@ -21700,7 +22208,7 @@
           "Chats"
         ],
         "summary": "Download Chat Files",
-        "description": "Downloads the source files for a chat as a ZIP archive.",
+        "description": "Downloads the source files for a chat as a ZIP archive. After sending a message, wait until the assistant message's `filesStatus` is `ready`; until then the files may still reflect the previous version. A chat with no files returns an empty archive.",
         "operationId": "chats.downloadFiles",
         "parameters": [
           {
@@ -23295,7 +23803,7 @@
                                 "type": "null"
                               }
                             ],
-                            "description": "Whether `GET /chats/{chatId}/files` reflects this assistant message. `pending` while the agent is generating or its changes are still being saved, which can continue for a few seconds after `finishReason` is set; `ready` once they are saved; `failed` if saving them failed, in which case the files are those of the previous version. Null on user messages."
+                            "description": "Whether `GET /chats/{chatId}/files` reflects this assistant message. `pending` while the agent is generating or its changes are still being saved, which can continue for a few seconds after `finishReason` is set; `ready` once they are saved; `failed` if saving them failed or the reply was interrupted without evidence that its changes were saved. Available files may still reflect the previous version. Null on user messages."
                           },
                           "restorable": {
                             "type": "boolean",
@@ -23717,6 +24225,16 @@
           },
           "404": {
             "description": "Response for status 404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Response for status 409",
             "content": {
               "application/json": {
                 "schema": {
@@ -25008,6 +25526,16 @@
           },
           "404": {
             "description": "Response for status 404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Response for status 409",
             "content": {
               "application/json": {
                 "schema": {

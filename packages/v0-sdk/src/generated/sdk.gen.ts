@@ -148,6 +148,20 @@ export class Chats extends HeyApiClient {
              */
             skillName: string;
         }>;
+        interaction?: {
+            /**
+             * Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.
+             */
+            planMode?: boolean;
+            /**
+             * Let the agent pause to ask you clarifying questions. Defaults to `true`.
+             */
+            questions?: boolean;
+            /**
+             * Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.
+             */
+            integrations?: boolean;
+        };
         privacy?: 'public' | 'private' | 'team' | 'team-edit' | 'unlisted';
         title?: string;
         metadata?: {
@@ -175,6 +189,7 @@ export class Chats extends HeyApiClient {
                     { in: 'body', key: 'attachments' },
                     { in: 'body', key: 'mcpServerIds' },
                     { in: 'body', key: 'skills' },
+                    { in: 'body', key: 'interaction' },
                     { in: 'body', key: 'privacy' },
                     { in: 'body', key: 'title' },
                     { in: 'body', key: 'metadata' },
@@ -407,6 +422,20 @@ export class Chats extends HeyApiClient {
              */
             imageGenerations: boolean;
         };
+        interaction?: {
+            /**
+             * Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.
+             */
+            planMode?: boolean;
+            /**
+             * Let the agent pause to ask you clarifying questions. Defaults to `true`.
+             */
+            questions?: boolean;
+            /**
+             * Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.
+             */
+            integrations?: boolean;
+        };
     }, options?: Options<never, ThrowOnError>) {
         const params = buildClientParams([parameters], [{ args: [
                     { in: 'body', key: 'vercelProjectId' },
@@ -415,7 +444,8 @@ export class Chats extends HeyApiClient {
                     { in: 'body', key: 'title' },
                     { in: 'body', key: 'metadata' },
                     { in: 'body', key: 'message' },
-                    { in: 'body', key: 'modelConfiguration' }
+                    { in: 'body', key: 'modelConfiguration' },
+                    { in: 'body', key: 'interaction' }
                 ] }]);
         return (options?.client ?? this.client).post<ChatsCreateFromVercelProjectWithMessageAsyncResponses, ChatsCreateFromVercelProjectWithMessageAsyncErrors, ThrowOnError>({
             security: [{ scheme: 'bearer', type: 'http' }],
@@ -496,6 +526,20 @@ export class Chats extends HeyApiClient {
              */
             skillName: string;
         }>;
+        interaction?: {
+            /**
+             * Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.
+             */
+            planMode?: boolean;
+            /**
+             * Let the agent pause to ask you clarifying questions. Defaults to `true`.
+             */
+            questions?: boolean;
+            /**
+             * Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.
+             */
+            integrations?: boolean;
+        };
         privacy?: 'public' | 'private' | 'team' | 'team-edit' | 'unlisted';
         title?: string;
         metadata?: {
@@ -523,6 +567,7 @@ export class Chats extends HeyApiClient {
                     { in: 'body', key: 'attachments' },
                     { in: 'body', key: 'mcpServerIds' },
                     { in: 'body', key: 'skills' },
+                    { in: 'body', key: 'interaction' },
                     { in: 'body', key: 'privacy' },
                     { in: 'body', key: 'title' },
                     { in: 'body', key: 'metadata' },
@@ -607,6 +652,20 @@ export class Chats extends HeyApiClient {
              */
             skillName: string;
         }>;
+        interaction?: {
+            /**
+             * Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.
+             */
+            planMode?: boolean;
+            /**
+             * Let the agent pause to ask you clarifying questions. Defaults to `true`.
+             */
+            questions?: boolean;
+            /**
+             * Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.
+             */
+            integrations?: boolean;
+        };
         privacy?: 'public' | 'private' | 'team' | 'team-edit' | 'unlisted';
         title?: string;
         metadata?: {
@@ -634,6 +693,7 @@ export class Chats extends HeyApiClient {
                     { in: 'body', key: 'attachments' },
                     { in: 'body', key: 'mcpServerIds' },
                     { in: 'body', key: 'skills' },
+                    { in: 'body', key: 'interaction' },
                     { in: 'body', key: 'privacy' },
                     { in: 'body', key: 'title' },
                     { in: 'body', key: 'metadata' },
@@ -782,7 +842,7 @@ export class Chats extends HeyApiClient {
     /**
      * Get Chat Files
      *
-     * Returns the source files for a chat.
+     * Returns the source files for a chat. After sending a message, wait until the assistant message's `filesStatus` is `ready`; until then the files may still reflect the previous version. A chat with no files returns an empty list.
      */
     public getFiles<ThrowOnError extends boolean = false>(parameters: {
         chatId: string;
@@ -836,7 +896,7 @@ export class Chats extends HeyApiClient {
     /**
      * Download Chat Files
      *
-     * Downloads the source files for a chat as a ZIP archive.
+     * Downloads the source files for a chat as a ZIP archive. After sending a message, wait until the assistant message's `filesStatus` is `ready`; until then the files may still reflect the previous version. A chat with no files returns an empty archive.
      */
     public downloadFiles<ThrowOnError extends boolean = false>(parameters: {
         chatId: string;
@@ -1215,6 +1275,20 @@ export class Messages extends HeyApiClient {
              */
             skillName: string;
         }>;
+        interaction?: {
+            /**
+             * Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.
+             */
+            planMode?: boolean;
+            /**
+             * Let the agent pause to ask you clarifying questions. Defaults to `true`.
+             */
+            questions?: boolean;
+            /**
+             * Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.
+             */
+            integrations?: boolean;
+        };
     }, options?: Options<never, ThrowOnError>) {
         const params = buildClientParams([parameters], [{ args: [
                     { in: 'path', key: 'chatId' },
@@ -1224,7 +1298,8 @@ export class Messages extends HeyApiClient {
                     { in: 'body', key: 'modelConfiguration' },
                     { in: 'body', key: 'mcpServerIds' },
                     { in: 'body', key: 'attachments' },
-                    { in: 'body', key: 'skills' }
+                    { in: 'body', key: 'skills' },
+                    { in: 'body', key: 'interaction' }
                 ] }]);
         return (options?.client ?? this.client).post<MessagesSendResponses, MessagesSendErrors, ThrowOnError>({
             responseTransformer: messagesSendResponseTransformer,
@@ -1466,6 +1541,20 @@ export class Messages extends HeyApiClient {
              */
             skillName: string;
         }>;
+        interaction?: {
+            /**
+             * Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.
+             */
+            planMode?: boolean;
+            /**
+             * Let the agent pause to ask you clarifying questions. Defaults to `true`.
+             */
+            questions?: boolean;
+            /**
+             * Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.
+             */
+            integrations?: boolean;
+        };
     }, options?: Options<never, ThrowOnError>) {
         const params = buildClientParams([parameters], [{ args: [
                     { in: 'path', key: 'chatId' },
@@ -1475,7 +1564,8 @@ export class Messages extends HeyApiClient {
                     { in: 'body', key: 'modelConfiguration' },
                     { in: 'body', key: 'mcpServerIds' },
                     { in: 'body', key: 'attachments' },
-                    { in: 'body', key: 'skills' }
+                    { in: 'body', key: 'skills' },
+                    { in: 'body', key: 'interaction' }
                 ] }]);
         return (options?.client ?? this.client).sse.post<MessagesSendStreamResponses, MessagesSendStreamErrors, ThrowOnError>({
             security: [{ scheme: 'bearer', type: 'http' }],
@@ -1697,6 +1787,20 @@ export class Messages extends HeyApiClient {
              */
             skillName: string;
         }>;
+        interaction?: {
+            /**
+             * Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.
+             */
+            planMode?: boolean;
+            /**
+             * Let the agent pause to ask you clarifying questions. Defaults to `true`.
+             */
+            questions?: boolean;
+            /**
+             * Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.
+             */
+            integrations?: boolean;
+        };
     }, options?: Options<never, ThrowOnError>) {
         const params = buildClientParams([parameters], [{ args: [
                     { in: 'path', key: 'chatId' },
@@ -1706,7 +1810,8 @@ export class Messages extends HeyApiClient {
                     { in: 'body', key: 'modelConfiguration' },
                     { in: 'body', key: 'mcpServerIds' },
                     { in: 'body', key: 'attachments' },
-                    { in: 'body', key: 'skills' }
+                    { in: 'body', key: 'skills' },
+                    { in: 'body', key: 'interaction' }
                 ] }]);
         return (options?.client ?? this.client).post<MessagesSendAsyncResponses, MessagesSendAsyncErrors, ThrowOnError>({
             security: [{ scheme: 'bearer', type: 'http' }],
@@ -1743,7 +1848,7 @@ export class Messages extends HeyApiClient {
             /**
              * Names of MCP presets that were connected (e.g. "Linear", "Sentry"). Pass an empty array to skip.
              */
-            connectedMcpPresetNames?: Array<'Linear' | 'Notion' | 'Context7' | 'Sentry' | 'Zapier' | 'Glean' | 'Hex' | 'Sanity' | 'Granola' | 'PostHog' | 'Contentful' | 'Mobbin' | 'Slack' | 'Nitrosend' | 'Datadog'>;
+            connectedMcpPresetNames?: Array<'Linear' | 'Notion' | 'Context7' | 'Sentry' | 'Zapier' | 'Glean' | 'Hex' | 'Sanity' | 'Granola' | 'PostHog' | 'Contentful' | 'Mobbin' | 'Slack' | 'Nitrosend' | 'Datadog' | 'Amplitude'>;
             /**
              * Names of scripts that were applied.
              */
@@ -1878,7 +1983,7 @@ export class Messages extends HeyApiClient {
             /**
              * Names of MCP presets that were connected (e.g. "Linear", "Sentry"). Pass an empty array to skip.
              */
-            connectedMcpPresetNames?: Array<'Linear' | 'Notion' | 'Context7' | 'Sentry' | 'Zapier' | 'Glean' | 'Hex' | 'Sanity' | 'Granola' | 'PostHog' | 'Contentful' | 'Mobbin' | 'Slack' | 'Nitrosend' | 'Datadog'>;
+            connectedMcpPresetNames?: Array<'Linear' | 'Notion' | 'Context7' | 'Sentry' | 'Zapier' | 'Glean' | 'Hex' | 'Sanity' | 'Granola' | 'PostHog' | 'Contentful' | 'Mobbin' | 'Slack' | 'Nitrosend' | 'Datadog' | 'Amplitude'>;
             /**
              * Names of scripts that were applied.
              */
@@ -2012,7 +2117,7 @@ export class Messages extends HeyApiClient {
             /**
              * Names of MCP presets that were connected (e.g. "Linear", "Sentry"). Pass an empty array to skip.
              */
-            connectedMcpPresetNames?: Array<'Linear' | 'Notion' | 'Context7' | 'Sentry' | 'Zapier' | 'Glean' | 'Hex' | 'Sanity' | 'Granola' | 'PostHog' | 'Contentful' | 'Mobbin' | 'Slack' | 'Nitrosend' | 'Datadog'>;
+            connectedMcpPresetNames?: Array<'Linear' | 'Notion' | 'Context7' | 'Sentry' | 'Zapier' | 'Glean' | 'Hex' | 'Sanity' | 'Granola' | 'PostHog' | 'Contentful' | 'Mobbin' | 'Slack' | 'Nitrosend' | 'Datadog' | 'Amplitude'>;
             /**
              * Names of scripts that were applied.
              */

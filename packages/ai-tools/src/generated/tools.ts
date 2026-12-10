@@ -200,6 +200,29 @@ const chatsCreateInputSchema = z.object({
       'Skills to force-attach to the chat. Supports skills.sh (`remote`), user/team memory (`memory`), and project (`project`) skills. Maximum 3.',
     )
     .optional(),
+  interaction: z
+    .object({
+      planMode: z
+        .boolean()
+        .describe(
+          'Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.',
+        )
+        .optional(),
+      questions: z
+        .boolean()
+        .describe('Let the agent pause to ask you clarifying questions. Defaults to `true`.')
+        .optional(),
+      integrations: z
+        .boolean()
+        .describe(
+          'Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.',
+        )
+        .optional(),
+    })
+    .describe(
+      'Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment.',
+    )
+    .optional(),
   privacy: z
     .enum(['public', 'private', 'team', 'team-edit', 'unlisted'])
     .describe('Visibility setting for the new chat.')
@@ -297,6 +320,29 @@ const chatsCreateAsyncInputSchema = z.object({
     )
     .describe(
       'Skills to force-attach to the chat. Supports skills.sh (`remote`), user/team memory (`memory`), and project (`project`) skills. Maximum 3.',
+    )
+    .optional(),
+  interaction: z
+    .object({
+      planMode: z
+        .boolean()
+        .describe(
+          'Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.',
+        )
+        .optional(),
+      questions: z
+        .boolean()
+        .describe('Let the agent pause to ask you clarifying questions. Defaults to `true`.')
+        .optional(),
+      integrations: z
+        .boolean()
+        .describe(
+          'Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.',
+        )
+        .optional(),
+    })
+    .describe(
+      'Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment.',
     )
     .optional(),
   privacy: z
@@ -447,6 +493,29 @@ const chatsCreateFromVercelProjectWithMessageAsyncInputSchema = z.object({
     })
     .describe('Overrides for the model behavior.')
     .optional(),
+  interaction: z
+    .object({
+      planMode: z
+        .boolean()
+        .describe(
+          'Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.',
+        )
+        .optional(),
+      questions: z
+        .boolean()
+        .describe('Let the agent pause to ask you clarifying questions. Defaults to `true`.')
+        .optional(),
+      integrations: z
+        .boolean()
+        .describe(
+          'Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.',
+        )
+        .optional(),
+    })
+    .describe(
+      'Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment.',
+    )
+    .optional(),
 })
 
 const chatsCreateFromZipInputSchema = z.object({
@@ -525,6 +594,29 @@ const chatsCreateStreamInputSchema = z.object({
     )
     .describe(
       'Skills to force-attach to the chat. Supports skills.sh (`remote`), user/team memory (`memory`), and project (`project`) skills. Maximum 3.',
+    )
+    .optional(),
+  interaction: z
+    .object({
+      planMode: z
+        .boolean()
+        .describe(
+          'Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.',
+        )
+        .optional(),
+      questions: z
+        .boolean()
+        .describe('Let the agent pause to ask you clarifying questions. Defaults to `true`.')
+        .optional(),
+      integrations: z
+        .boolean()
+        .describe(
+          'Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.',
+        )
+        .optional(),
+    })
+    .describe(
+      'Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment.',
     )
     .optional(),
   privacy: z
@@ -860,6 +952,7 @@ const messagesResolveInputSchema = z.object({
               'Slack',
               'Nitrosend',
               'Datadog',
+              'Amplitude',
             ]),
           )
           .describe(
@@ -1007,6 +1100,7 @@ const messagesResolveAsyncInputSchema = z.object({
               'Slack',
               'Nitrosend',
               'Datadog',
+              'Amplitude',
             ]),
           )
           .describe(
@@ -1154,6 +1248,7 @@ const messagesResolveStreamInputSchema = z.object({
               'Slack',
               'Nitrosend',
               'Datadog',
+              'Amplitude',
             ]),
           )
           .describe(
@@ -1451,6 +1546,29 @@ const messagesSendInputSchema = z.object({
       'Skills to force-attach to the message. Supports skills.sh (`remote`), user/team memory (`memory`), and project (`project`) skills. Maximum 3.',
     )
     .optional(),
+  interaction: z
+    .object({
+      planMode: z
+        .boolean()
+        .describe(
+          'Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.',
+        )
+        .optional(),
+      questions: z
+        .boolean()
+        .describe('Let the agent pause to ask you clarifying questions. Defaults to `true`.')
+        .optional(),
+      integrations: z
+        .boolean()
+        .describe(
+          'Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.',
+        )
+        .optional(),
+    })
+    .describe(
+      'Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment.',
+    )
+    .optional(),
 })
 
 const messagesSendAsyncInputSchema = z.object({
@@ -1637,6 +1755,29 @@ const messagesSendAsyncInputSchema = z.object({
     )
     .describe(
       'Skills to force-attach to the message. Supports skills.sh (`remote`), user/team memory (`memory`), and project (`project`) skills. Maximum 3.',
+    )
+    .optional(),
+  interaction: z
+    .object({
+      planMode: z
+        .boolean()
+        .describe(
+          'Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.',
+        )
+        .optional(),
+      questions: z
+        .boolean()
+        .describe('Let the agent pause to ask you clarifying questions. Defaults to `true`.')
+        .optional(),
+      integrations: z
+        .boolean()
+        .describe(
+          'Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.',
+        )
+        .optional(),
+    })
+    .describe(
+      'Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment.',
     )
     .optional(),
 })
@@ -1827,6 +1968,29 @@ const messagesSendStreamInputSchema = z.object({
       'Skills to force-attach to the message. Supports skills.sh (`remote`), user/team memory (`memory`), and project (`project`) skills. Maximum 3.',
     )
     .optional(),
+  interaction: z
+    .object({
+      planMode: z
+        .boolean()
+        .describe(
+          'Let the agent enter plan mode and wait for you to review its plan. Defaults to `true`.',
+        )
+        .optional(),
+      questions: z
+        .boolean()
+        .describe('Let the agent pause to ask you clarifying questions. Defaults to `true`.')
+        .optional(),
+      integrations: z
+        .boolean()
+        .describe(
+          'Let the agent request integrations, which can pause the turn, and look up connected integrations and environment variable names. Defaults to `true`.',
+        )
+        .optional(),
+    })
+    .describe(
+      'Ways the agent may pause this turn to wait on you. Set a feature to `false` to turn it off for this message, so the agent proceeds on its own judgment.',
+    )
+    .optional(),
 })
 
 const messagesStopInputSchema = z.object({
@@ -1981,6 +2145,7 @@ export function v0Tools(config: V0ToolsConfig = {}): V0ToolsFlat {
           attachments: input.attachments,
           mcpServerIds: input.mcpServerIds,
           skills: input.skills,
+          interaction: input.interaction,
           privacy: input.privacy,
           title: input.title,
           metadata: input.metadata,
@@ -2001,6 +2166,7 @@ export function v0Tools(config: V0ToolsConfig = {}): V0ToolsFlat {
           attachments: input.attachments,
           mcpServerIds: input.mcpServerIds,
           skills: input.skills,
+          interaction: input.interaction,
           privacy: input.privacy,
           title: input.title,
           metadata: input.metadata,
@@ -2079,6 +2245,7 @@ export function v0Tools(config: V0ToolsConfig = {}): V0ToolsFlat {
           metadata: input.metadata,
           message: input.message,
           modelConfiguration: input.modelConfiguration,
+          interaction: input.interaction,
         }
         return toToolResult(await client.chats.createFromVercelProjectWithMessageAsync(parameters))
       },
@@ -2108,6 +2275,7 @@ export function v0Tools(config: V0ToolsConfig = {}): V0ToolsFlat {
           attachments: input.attachments,
           mcpServerIds: input.mcpServerIds,
           skills: input.skills,
+          interaction: input.interaction,
           privacy: input.privacy,
           title: input.title,
           metadata: input.metadata,
@@ -2163,7 +2331,8 @@ export function v0Tools(config: V0ToolsConfig = {}): V0ToolsFlat {
       },
     }),
     chatsDownloadFiles: tool({
-      description: 'Download Chat Files: Downloads the source files for a chat as a ZIP archive.',
+      description:
+        "Download Chat Files: Downloads the source files for a chat as a ZIP archive. After sending a message, wait until the assistant message's `filesStatus` is `ready`; until then the files may still reflect the previous version. A chat with no files returns an empty archive.",
       inputSchema: chatsDownloadFilesInputSchema,
       execute: async (input) => {
         const parameters = {
@@ -2208,7 +2377,8 @@ export function v0Tools(config: V0ToolsConfig = {}): V0ToolsFlat {
       },
     }),
     chatsGetFiles: tool({
-      description: 'Get Chat Files: Returns the source files for a chat.',
+      description:
+        "Get Chat Files: Returns the source files for a chat. After sending a message, wait until the assistant message's `filesStatus` is `ready`; until then the files may still reflect the previous version. A chat with no files returns an empty list.",
       inputSchema: chatsGetFilesInputSchema,
       execute: async (input) => {
         const parameters = {
@@ -2443,6 +2613,7 @@ export function v0Tools(config: V0ToolsConfig = {}): V0ToolsFlat {
           mcpServerIds: input.mcpServerIds,
           attachments: input.attachments,
           skills: input.skills,
+          interaction: input.interaction,
         }
         return toToolResult(await client.messages.send(parameters))
       },
@@ -2461,6 +2632,7 @@ export function v0Tools(config: V0ToolsConfig = {}): V0ToolsFlat {
           mcpServerIds: input.mcpServerIds,
           attachments: input.attachments,
           skills: input.skills,
+          interaction: input.interaction,
         }
         return toToolResult(await client.messages.sendAsync(parameters))
       },
@@ -2479,6 +2651,7 @@ export function v0Tools(config: V0ToolsConfig = {}): V0ToolsFlat {
           mcpServerIds: input.mcpServerIds,
           attachments: input.attachments,
           skills: input.skills,
+          interaction: input.interaction,
         }
         const result = await client.messages.sendStream(parameters)
         yield* result.stream
